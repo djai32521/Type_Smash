@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>글자 부수기 — 내가 적은 말이 와르르 무너지는 물리 퍼즐</title>
+<meta name="description" content="적은 문구가 나무, 유리, 돌, 젤리 글자 탑이 되고, 쇠공과 폭죽, 자석으로 획 하나하나를 무너뜨리는 무료 물리 퍼즐 게임. 획을 떼면 토끼가 도끼로 바뀝니다. 설치와 API 키 없이 PC와 휴대폰에서 바로 할 수 있습니다.">
+<link rel="canonical" href="https://djai32521.github.io/Type_Smash/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="글자 부수기 — 내가 적은 말이 와르르 무너집니다">
+<meta property="og:description" content="획 하나하나가 무게를 가진 글자 탑을 쇠공, 폭죽, 자석으로 무너뜨리세요. 열네 개의 탑과 내 말 부수기, 설치 없이 바로 플레이.">
+<meta property="og:url" content="https://djai32521.github.io/Type_Smash/">
+<meta property="og:image" content="https://djai32521.github.io/Type_Smash/og.png">
+<meta name="theme-color" content="#ff5a3c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23ff5a3c'/><path d='M18 20h50v15H18z' fill='%23fff4dc'/><path d='M55 38h15v34H55z' fill='%23fff4dc' transform='rotate(14 62 55)'/><path d='M16 74l40-6 2 15-40 6z' fill='%23231a18'/></svg>">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Black+Han+Sans&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="stage"><canvas id="cv" role="img" aria-label="3D letters"></canvas><canvas id="ov" aria-hidden="true"></canvas></div>
+<header class="top">
+  <button id="homeBtn" class="brand" data-i18n="appName">글자 부수기</button>
+  <div class="tools"><span id="demoBadge" class="badge" hidden>DEMO</span><button id="soundBtn">🔊</button><input id="vol" type="range" min="0" max="100" aria-label="volume"><button id="setBtn" data-i18n="settings">설정</button><button id="langBtn" aria-label="language">EN</button><button id="keyBtn" data-i18n="apiKey">API 키</button></div>
+</header>
+<main id="menu">
+  <section class="hero"><h1 class="sr" data-i18n="appName">글자 부수기</h1><div class="hbox"><p data-i18n="heroD">획 하나하나가 진짜 무게를 가진 글자 탑. 도구를 골라 와르르 무너뜨리세요.</p><button id="startBtn" class="primary big">부수러 가기</button>
+    <form id="mineForm"><label for="mineIn" data-i18n="mineL"></label><div class="inl"><input id="mineIn" maxlength="24" autocomplete="off"><button data-i18n="mineGo"></button></div></form></div></section>
+  <div class="page">
+    <section><h2 data-i18n="stagesT"></h2><div id="stages"></div></section>
+    <section class="two"><div class="daily"><h2 data-i18n="dailyT"></h2><p data-i18n="dailyD"></p><div id="dailyPic"></div><p id="dailyS" class="hl"></p><button id="dailyBtn" class="primary" data-i18n="dailyGo"></button></div>
+      <div class="endl"><h2 data-i18n="endT"></h2><p data-i18n="endD"></p><p id="endBest" class="hl"></p><button id="endBtn" class="primary" data-i18n="endGo"></button></div></section>
+    <section class="fac"><h2 data-i18n="facT"></h2><p data-i18n="facD"></p><form id="facForm" class="inl"><input id="facIn" maxlength="120" autocomplete="off"><button class="primary" id="facBtn"></button></form><small data-i18n="facNote"></small><div id="facOut"></div></section>
+    <section><h2 data-i18n="dexT"></h2><p data-i18n="dexD"></p><p id="dexN" class="hl"></p><div id="dex"></div></section>
+    <section><h2 data-i18n="matT"></h2><div id="mat"></div></section>
+    <aside id="ad-slot" hidden></aside>
+    <footer><span data-i18n="foot"></span> <a href="https://github.com/djai32521/Type_Smash" target="_blank" rel="noopener">GitHub</a></footer>
+  </div>
+</main>
+<section id="play" hidden>
+  <div class="hud"><button id="backBtn" aria-label="home"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M14 5l-7 7 7 7"/></svg></button><div class="ttl"><b id="hName"></b><span id="hGoal"></span></div><button id="reBtn" aria-label="retry"><svg viewBox="0 0 24 24" width="22" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12a7 7 0 1 0 2.2-5.1M5 4v4.4h4.4"/></svg></button><button id="sndBtn2" aria-label="sound">🔊</button></div>
+  <form id="freeBar" hidden><input id="freeIn" maxlength="24" autocomplete="off"><select id="freeMat"></select><button class="primary" data-i18n="build"></button></form>
+  <p id="hint" role="status"></p>
+  <p id="read"><small data-i18n="readL"></small> <b></b></p>
+  <div id="lose" hidden><b></b><button id="loseBtn" class="primary" data-i18n="again"></button></div>
+  <div class="tray"><div id="tools" role="radiogroup"></div><button id="go" class="primary" data-i18n="fire"></button></div>
+  <div id="slow" hidden><b data-i18n="slow"></b><span data-i18n="skip"></span></div>
+</section>
+<div id="sheet" hidden></div>
+<dialog id="setDlg"><form method="dialog"><h3 data-i18n="settings"></h3><div id="setRows"></div><p class="kh" data-i18n="keysHelp"></p><div class="row"><button class="primary" data-i18n="close"></button></div></form></dialog>
+<dialog id="keyDlg"><form method="dialog">
+  <h3 data-i18n="keyTitle"></h3><p data-i18n="keyHelp"></p>
+  <label>API Key<input id="keyIn" type="password" autocomplete="off"></label>
+  <label><span data-i18n="model"></span><select id="modelSel"><option value="gemini-4-neon" data-i18n="mNeon"></option><option value="gemini-4-carbon" data-i18n="mCarbon"></option><option value="gemini-helium" data-i18n="mHelium"></option><option value="custom" data-i18n="mCustom"></option></select></label>
+  <input id="modelIn" placeholder="gemini-…" hidden>
+  <div class="row"><button value="cancel" data-i18n="cancel"></button><button id="keySave" value="ok" class="primary" data-i18n="save"></button></div>
+</form></dialog>
+<div id="toast" role="status"></div>
+<noscript>이 게임은 자바스크립트가 필요합니다. JavaScript is required.</noscript>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
